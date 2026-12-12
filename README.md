@@ -4,6 +4,8 @@
 
 Sorts emails into **Urgent**, **Normal** or **Spam**, says why, and drafts a reply you can edit. Paste an email, or add a CSV or `.eml` files.
 
+**[Open the live app](https://inboxiq-4dw0.onrender.com)**. It runs on a free plan, so the first visit can take about a minute.
+
 ## What it does
 
 1. **Sorts** up to 40 emails at a time, with a one-sentence summary and a reason for each
