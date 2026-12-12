@@ -125,9 +125,16 @@ function renderLetter(fresh = false) {
   host.replaceChildren(...parts);
 }
 
+// Find a promise outside [placeholders], so the visitor notices it before sending.
+const promise = text => text.replace(/\[[^\]]*\]/g, "").match(/\b(I will|I[’']ll|I can|I have|I[’']ve|we will|we[’']ll|we can|we have|we[’']ve)\b/i)?.[0];
+const advice = text => {
+  const found = promise(text);
+  return found ? `This draft says “${found}”. Make sure that is true before you send it.` : "Check names, dates and [placeholders] before you send it.";
+};
+
 function replyBox(email) {
-  const area = el("textarea", { value: email.reply || "", placeholder: "This email does not seem to need an answer. Write one here, or choose Write a reply.", oninput: () => { email.reply = area.value; } });
-  const note = el("p", { className: "note", textContent: "Check names, dates and [placeholders] before you send it." });
+  const area = el("textarea", { value: email.reply || "", placeholder: "This email does not seem to need an answer. Write one here, or choose Write a reply.", oninput: () => { email.reply = area.value; say(advice(area.value)); } });
+  const note = el("p", { className: "note", textContent: advice(email.reply || "") });
   note.setAttribute("role", "status");
   const buttons = [];
   const say = (text, bad = false) => { note.textContent = text; note.classList.toggle("bad", bad); };
@@ -138,7 +145,7 @@ function replyBox(email) {
     try {
       const { reply } = await (await postJson("api/reply", { email: slim(email), draft: area.value.slice(0, 8000), instruction })).json();
       email.reply = area.value = reply;
-      say("Rewritten. Check it before you send it.");
+      say(`Rewritten. ${advice(reply)}`);
     } catch (error) { say(error.message, true); }
     buttons.forEach(b => { b.disabled = false; });
     area.readOnly = false;

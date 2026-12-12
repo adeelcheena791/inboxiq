@@ -29,7 +29,7 @@ paste / CSV / .eml -> batches of 5 emails -> LLM (JSON) -> validate each entry -
 | A model can skip an email or invent a category | Every entry is validated, and missing ones are sent again |
 | One bad batch should not lose the rest | Failed emails are marked and can be sorted again |
 | Free models are slow, busy or return broken JSON | Try the next model on failure, or start it alongside after 15 seconds and use the first good reply |
-| A draft may promise something you never agreed to | The prompt forbids it and asks for placeholders. Still check drafts before sending |
+| A draft may promise something you never agreed to | The prompt asks for choices in brackets, and the page warns when a draft still says something like "I will" |
 | Emails are untrusted | The prompt says to ignore instructions inside them, and email text is never shown as HTML |
 
 ## Run it
