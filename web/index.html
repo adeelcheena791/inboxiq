@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InboxIQ</title>
+<meta name="description" content="Sort emails into urgent, normal and spam, see why, and get a draft reply.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23075e41'/%3E%3Cpath d='M6 10h20v13H6z' fill='%23ffd426'/%3E%3Cpath d='m6 10 10 8 10-8' fill='none' stroke='%23075e41' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand">InboxIQ</div>
+  <div class="pitch">
+    <h1>Find the emails that need you today.</h1>
+    <p>InboxIQ sorts your emails, says why, and drafts the replies.</p>
+  </div>
+  <div class="actions">
+    <button class="main" id="sort">Sort these emails</button>
+    <button id="openPaste">Paste an email</button>
+    <button id="openFile">Add files</button>
+    <input type="file" id="file" accept=".csv,.eml" multiple hidden aria-label="Add CSV or EML files">
+  </div>
+</header>
+
+<main id="room">
+  <section class="list" aria-label="Emails">
+    <div class="list-top">
+      <p id="status" role="status"></p>
+      <button class="text" id="export" hidden>Download CSV</button>
+      <button class="text" id="clear">Clear all</button>
+    </div>
+    <div id="trays"></div>
+    <div class="empty" id="empty" hidden>
+      <h2>No emails here yet</h2>
+      <p>Paste an email, or drop in a CSV file or <code>.eml</code> files saved from your mail app.</p>
+      <button class="text" id="sample">Load the sample inbox</button>
+    </div>
+    <p class="fine">Emails are sent to free AI services, which may keep a copy. Leave out anything confidential. InboxIQ itself does not store them. A CSV needs a <code>body</code> column, and <code>sender</code> and <code>subject</code> help. <a href="sample_inbox.csv" download>Example file</a></p>
+  </section>
+  <section class="letter" id="letter" aria-label="Selected email" tabindex="-1"></section>
+</main>
+
+<dialog id="paste" aria-labelledby="pasteTitle">
+  <form method="dialog" id="pasteForm">
+    <h2 id="pasteTitle">Paste an email</h2>
+    <label>From <input id="pasteSender" maxlength="300" autocomplete="off" placeholder="name@company.com"></label>
+    <label>Subject <input id="pasteSubject" maxlength="500" autocomplete="off"></label>
+    <label>Message <textarea id="pasteBody" rows="9" maxlength="20000" required></textarea></label>
+    <div class="dialog-actions"><button type="button" id="pasteCancel">Cancel</button><button class="solid">Add and sort</button></div>
+  </form>
+</dialog>
+</body>
+</html>
